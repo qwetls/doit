@@ -8,7 +8,7 @@ data class SettingsSnapshot(
     val budgetBelanja: Long = 200_000L,
     val budgetDarurat: Long = 100_000L,
     val budgetTabungan: Long = 700_000L,
-    val savingsTarget: Long = 3_000_000L,
+    val savingsTarget: Long = 7_000_000L,
     val monthlyIncome: Long = 1_000_000L,
     val paydayDay: Int = 0,
     val displayName: String = "Adrien",
@@ -33,7 +33,7 @@ class SettingsStore(context: Context) {
         MutableStateFlow(prefs.getLong(KEY_BUDGET_TABUNGAN, 700_000L))
     val budgetTabungan: StateFlow<Long> = _budgetTabungan
     private val _savingsTarget =
-        MutableStateFlow(prefs.getLong(KEY_SAVINGS_TARGET, 3_000_000L))
+        MutableStateFlow(prefs.getLong(KEY_SAVINGS_TARGET, 7_000_000L))
     val savingsTarget: StateFlow<Long> = _savingsTarget
 
     private val _monthlyIncome =
@@ -191,7 +191,7 @@ class SettingsStore(context: Context) {
         _budgetBelanja.value = 200_000L
         _budgetDarurat.value = 100_000L
         _budgetTabungan.value = 700_000L
-        _savingsTarget.value = 3_000_000L
+        _savingsTarget.value = 7_000_000L
         _monthlyIncome.value = 1_000_000L
         _paydayDay.value = 0
         _onboardingDone.value = false

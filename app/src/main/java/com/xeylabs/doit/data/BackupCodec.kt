@@ -286,7 +286,7 @@ object BackupCodec {
         budgetBelanja = obj.optLong("budgetBelanja", 200_000L),
         budgetDarurat = obj.optLong("budgetDarurat", 100_000L),
         budgetTabungan = obj.optLong("budgetTabungan", 700_000L),
-        savingsTarget = obj.optLong("savingsTarget", 3_000_000L),
+        savingsTarget = obj.optLong("savingsTarget", 7_000_000L),
         monthlyIncome = obj.optLong("monthlyIncome", 1_000_000L),
         paydayDay = obj.optInt("paydayDay", 0),
         displayName = obj.optString("displayName", "Adrien"),

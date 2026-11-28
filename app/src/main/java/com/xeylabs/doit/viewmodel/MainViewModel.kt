@@ -375,15 +375,27 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     init {
         viewModelScope.launch {
-            if (goalDao.getAllOnce().isEmpty()) {
+            val existingGoals = goalDao.getAllOnce()
+            if (existingGoals.isEmpty()) {
                 goalDao.insert(
                     SavingsGoal(
-                        name = "Laptop",
-                        target = settings.savingsTarget.value,
+                        name = "PC Full Set",
+                        target = 7_000_000L,
                         saved = 0,
                         isDefault = true
                     )
                 )
+            } else if (existingGoals.size == 1) {
+                // Satu-satunya target adalah default bawaan lama yang belum
+                // pernah diutak-atik (Laptop Rp3jt, belum ada isi) — naikkan
+                // ke keputusan barunya: PC Full Set Rp7jt. Target yang sudah
+                // diisi atau sudah diubah namanya/jumlahnya tidak disentuh.
+                val only = existingGoals.first()
+                if (only.name == "Laptop" && only.target == 3_000_000L &&
+                    only.saved == 0L && only.isDefault
+                ) {
+                    goalDao.update(only.copy(name = "PC Full Set", target = 7_000_000L))
+                }
             }
             if (walletDao.getAllOnce().isEmpty()) {
                 walletDao.insert(Wallet(name = "Tunai", type = WalletType.TUNAI.name, initialBalance = 0))
@@ -1437,7 +1449,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             if (defaultGoal != null) {
                 goalDao.update(defaultGoal.copy(target = target))
             } else if (existing.isEmpty()) {
-                goalDao.insert(SavingsGoal(name = "Laptop", target = target, saved = 0, isDefault = true))
+                goalDao.insert(SavingsGoal(name = "PC Full Set", target = target, saved = 0, isDefault = true))
             }
             settings.setOnboardingDone(true)
         }
@@ -1584,7 +1596,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 if (goalDao.getAllOnce().isEmpty()) {
                     goalDao.insert(
-                        SavingsGoal(name = "Laptop", target = settings.savingsTarget.value, saved = 0, isDefault = true)
+                        SavingsGoal(name = "PC Full Set", target = settings.savingsTarget.value, saved = 0, isDefault = true)
                     )
                 }
                 historyCategory.value = null
@@ -1623,7 +1635,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             walletDao.insert(Wallet(name = "Tunai", type = WalletType.TUNAI.name, initialBalance = 0))
             walletDao.insert(Wallet(name = "SeaBank", type = WalletType.BANK.name, initialBalance = 0))
             goalDao.insert(
-                SavingsGoal(name = "Laptop", target = settings.savingsTarget.value, saved = 0, isDefault = true)
+                SavingsGoal(name = "PC Full Set", target = settings.savingsTarget.value, saved = 0, isDefault = true)
             )
             historyCategory.value = null
             historyWalletId.value = null

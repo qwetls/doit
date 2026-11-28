@@ -32,7 +32,7 @@ fun OnboardingScreen(viewModel: MainViewModel) {
     var belanjaText by remember { mutableStateOf("200000") }
     var daruratText by remember { mutableStateOf("100000") }
     var tabunganText by remember { mutableStateOf("700000") }
-    var targetText by remember { mutableStateOf("3000000") }
+    var targetText by remember { mutableStateOf("7000000") }
     var error by remember { mutableStateOf("") }
 
     Column(
@@ -91,7 +91,7 @@ fun OnboardingScreen(viewModel: MainViewModel) {
         OutlinedTextField(
             value = targetText,
             onValueChange = { targetText = it.filter { ch -> ch.isDigit() } },
-            label = { Text("Target laptop (Rp)") },
+            label = { Text("Target PC full set (Rp)") },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             singleLine = true,
             modifier = Modifier.fillMaxWidth()

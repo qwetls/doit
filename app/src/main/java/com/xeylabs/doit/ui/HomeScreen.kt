@@ -58,7 +58,6 @@ import com.xeylabs.doit.data.Transaction
 import com.xeylabs.doit.data.TxnType
 import com.xeylabs.doit.ui.theme.Emerald
 import com.xeylabs.doit.ui.theme.ExpenseRed
-import com.xeylabs.doit.ui.theme.HeroEmerald
 import com.xeylabs.doit.ui.theme.IncomeGreen
 import com.xeylabs.doit.ui.theme.WarningAmber
 import com.xeylabs.doit.viewmodel.MainViewModel
@@ -102,7 +101,7 @@ fun HomeScreen(
 
         UpdateCard(updateViewModel)
 
-        DoitCard(containerColor = HeroEmerald) {
+        DoitCard() {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -110,8 +109,7 @@ fun HomeScreen(
             ) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clip(RoundedCornerShape(999.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                    modifier = Modifier.glassBackground(RoundedCornerShape(999.dp))
                         .padding(horizontal = 4.dp, vertical = 2.dp)
                 ) {
                     IconButton(
@@ -350,8 +348,7 @@ fun HomeScreen(
             val extra = if (state.dueBills.size > 1) " · +${state.dueBills.size - 1} lagi" else ""
             Row(
                 modifier = Modifier.fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
+                    .glassBackground(RoundedCornerShape(12.dp))
                     .clickable { onNavigate(DoitTab.ANGGARAN) }
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -441,8 +438,7 @@ fun HomeScreen(
         }
         Row(
             modifier = Modifier.fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(MaterialTheme.colorScheme.surfaceVariant)
+                .glassBackground(RoundedCornerShape(12.dp))
                 .clickable { onShowHistory() }
                 .padding(vertical = 12.dp),
             horizontalArrangement = Arrangement.Center,
@@ -570,8 +566,7 @@ private fun QuickAction(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surface)
+            .glassBackground(RoundedCornerShape(12.dp))
             .clickable { onClick() }
             .padding(vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

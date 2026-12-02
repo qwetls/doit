@@ -325,7 +325,7 @@ fun ProfileScreen(
         }
 
         DoitCard(
-            modifier = Modifier.border(1.dp, ExpenseRed.copy(alpha = 0.5f), RoundedCornerShape(16.dp))
+            modifier = Modifier.border(1.dp, ExpenseRed.copy(alpha = 0.5f), RoundedCornerShape(20.dp))
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(

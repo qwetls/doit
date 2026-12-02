@@ -11,7 +11,6 @@ val EmeraldLight = Color(0xFF6EE7B7)
 val EmeraldPale = Color(0xFFA7F3D0)
 val OnEmerald = Color(0xFF003824)
 val BackgroundDark = Color(0xFF0E141C)
-val SurfaceLowest = Color(0xFF090F16)
 val SurfaceDark = Color(0xFF161C24)
 val SurfaceContainer = Color(0xFF1A2028)
 val SurfaceHigh = Color(0xFF242A33)
@@ -26,7 +25,10 @@ val OutflowStrong = Color(0xFFF43F5E)
 val WarningAmber = Color(0xFFFBBF24)
 val CategoryGray = Color(0xFF86948A)
 val HeroEmerald = Color(0xFF10231B)
-val CardBorder = Color(0xFF1E293B)
+val GlassFill = Color(0xFFFFFFFF).copy(alpha = 0.07f)
+val GlassHighlight = Color(0xFFFFFFFF).copy(alpha = 0.13f)
+val GlassBorder = Color(0xFFFFFFFF).copy(alpha = 0.14f)
+val GlassDialogFill = Color(0xFF26303D).copy(alpha = 0.85f)
 
 val categoryColors: Map<String, Color> = mapOf(
     "BELANJA" to EmeraldStrong,
@@ -56,6 +58,7 @@ val DoitColorScheme = darkColorScheme(
     surface = SurfaceDark,
     onSurface = TextPrimary,
     surfaceVariant = SurfaceHigh,
+    surfaceContainerHigh = GlassDialogFill,
     onSurfaceVariant = TextMuted,
     outline = OutlineMuted,
     error = ExpenseRed

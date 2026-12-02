@@ -3,7 +3,6 @@ package com.xeylabs.doit.ui
 import android.graphics.BitmapFactory
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,8 +33,6 @@ import androidx.compose.material.icons.filled.ShoppingBag
 import androidx.compose.material.icons.filled.SmokingRooms
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Work
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -57,29 +54,14 @@ import com.xeylabs.doit.data.Category as DoitCategory
 import com.xeylabs.doit.data.Receipts
 import com.xeylabs.doit.data.TxnType
 import com.xeylabs.doit.data.WalletType
-import com.xeylabs.doit.ui.theme.CardBorder
 import com.xeylabs.doit.ui.theme.Emerald
-import com.xeylabs.doit.ui.theme.SurfaceDark
 
 @Composable
 fun DoitCard(
     modifier: Modifier = Modifier,
-    containerColor: Color = SurfaceDark,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        border = BorderStroke(1.dp, CardBorder),
-        colors = CardDefaults.cardColors(containerColor = containerColor),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        content = {
-            androidx.compose.foundation.layout.Column(
-                modifier = Modifier.padding(16.dp),
-                content = content
-            )
-        }
-    )
+    GlassCard(modifier = modifier, content = content)
 }
 
 @Composable

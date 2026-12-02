@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountBalanceWallet
 import androidx.compose.material.icons.filled.Add
@@ -34,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -47,10 +49,11 @@ import com.xeylabs.doit.ui.PlansScreen
 import com.xeylabs.doit.ui.ProfileScreen
 import com.xeylabs.doit.ui.QuickAddSheet
 import com.xeylabs.doit.ui.ReportsScreen
+import com.xeylabs.doit.ui.glassBackground
+import com.xeylabs.doit.ui.theme.BackgroundDark
 import com.xeylabs.doit.ui.theme.DoitTheme
 import com.xeylabs.doit.ui.theme.Emerald
 import com.xeylabs.doit.ui.theme.EmeraldStrong
-import com.xeylabs.doit.ui.theme.SurfaceLowest
 import com.xeylabs.doit.viewmodel.MainViewModel
 import com.xeylabs.doit.viewmodel.UpdateViewModel
 import com.xeylabs.doit.widget.DoitWidgetProvider
@@ -97,7 +100,14 @@ private fun MainScaffold(viewModel: MainViewModel, updateViewModel: UpdateViewMo
             )
         }
     ) { padding ->
-        Box(modifier = Modifier.padding(padding)) {
+        Box(
+            modifier = Modifier.padding(padding)
+                .background(
+                    brush = Brush.verticalGradient(
+                        listOf(Color(0xFF141C27), BackgroundDark)
+                    )
+                )
+        ) {
             if (showHistory) {
                 HistoryScreen(viewModel) { showHistory = false }
             } else {
@@ -144,7 +154,7 @@ private fun FluxBottomBar(
 ) {
     Box(
         modifier = Modifier.fillMaxWidth()
-            .background(SurfaceLowest.copy(alpha = 0.85f))
+            .glassBackground(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().height(72.dp).padding(bottom = 4.dp),

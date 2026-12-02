@@ -255,8 +255,7 @@ private fun WalletGridCell(
     val currency = walletCurrency(wallet)
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surface)
+            .glassBackground(RoundedCornerShape(16.dp))
             .clickable { onClick() }
             .height(128.dp)
             .padding(16.dp)

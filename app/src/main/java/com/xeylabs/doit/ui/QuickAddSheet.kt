@@ -390,8 +390,7 @@ fun QuickAddSheet(
                     }
                     Box(
                         modifier = Modifier.size(56.dp, 48.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant),
+                            .glassBackground(RoundedCornerShape(8.dp)),
                         contentAlignment = Alignment.Center
                     ) {
                         if (receiptPath != null) {
@@ -438,8 +437,7 @@ fun QuickAddSheet(
                     val pct = (amount * 100 / pair.second).toInt()
                     Row(
                         modifier = Modifier.fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                            .glassBackground(RoundedCornerShape(12.dp))
                             .padding(horizontal = 12.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -523,8 +521,7 @@ fun QuickAddSheet(
 private fun CategoryAddCell(onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surface)
+            .glassBackground(RoundedCornerShape(12.dp))
             .clickable { onClick() }
             .padding(vertical = 12.dp),
         contentAlignment = Alignment.Center
@@ -564,11 +561,7 @@ private fun CategoryCell(
 ) {
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
-            .background(
-                if (selected) MaterialTheme.colorScheme.surfaceVariant
-                else MaterialTheme.colorScheme.surface
-            )
+            .glassBackground(RoundedCornerShape(12.dp))
             .clickable { onClick() }
             .padding(vertical = 12.dp),
         contentAlignment = Alignment.Center

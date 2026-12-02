@@ -2,6 +2,11 @@
 
 Aplikasi pencatat uang yang ringan — money management untuk gaji Rp1.000.000/bulan.
 
+**v1.13.0 — Liquid glass + target tabungan PC Full Set:**
+- Tampilan liquid glass: semua kartu, bottom navigation, sheet tambah transaksi, dan dialog kini kaca bening netral (bukan kaca hijau-kuning uranium); tema gelap dan semua perilaku tidak berubah.
+- Target tabungan bawaan kini "PC Full Set" Rp7.000.000 (menggantikan "Laptop" Rp3.000.000 untuk pemasangan baru dan target lama yang belum diubah/diisi).
+- Tidak ada migrasi database (tetap v9).
+
 **v1.12.0 — Dompet default, edit dompet transaksi & fix piutang:**
 - Dompet bisa di-set sebagai default (bintang di kartu dompet, tab Anggaran; atau "Dompet utama", tab Akun) — dompet itu yang selalu kepilih duluan saat catat transaksi.
 - Edit transaksi di riwayat kini bisa ganti dompet asal (dropdown "Dompet", hanya dompet bermata uang sama; transfer tidak dapat ganti dompet).
